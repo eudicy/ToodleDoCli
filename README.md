@@ -12,3 +12,9 @@ back up their tasks automatically.
 Toodledo tasks. People can run it by hand, on a schedule (cron), or
 through AI agents. Its code stays easy to read, so users can check what it
 does with their account.
+
+## Related projects
+
+No existing tool is both maintained and small enough to check. See
+[Prior art](docs/prior-art.md) for the full list, the criteria and the
+projects we use as references.
