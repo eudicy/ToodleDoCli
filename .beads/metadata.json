@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "ToodleDoCli",
+  "project_id": "eca7ec26-85ce-4519-aad1-1f96fb61555a"
+}
