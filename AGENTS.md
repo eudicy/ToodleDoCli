@@ -377,11 +377,14 @@ bd update <follow-up> --claim       # signals "work on this next"
 `bd ready` excludes claimed (`in_progress`) issues, so the next session finds
 both with `bd list --status in_progress`.
 
+## Beads: Triage labels
+
+The five default role names, applied as beads labels. See
+`docs/agents/triage-labels.md`.
+
 ## Collaboration with the User
 
 - **Language**: English throughout.
-- **One question at a time**: when asking the user a question, ask one
-  question at a time so they can focus.
 - **Avoid ambiguity**: if instructions are unclear, contradictory, or
   conflict with rules or earlier instructions, describe the situation and
   ask clarifying questions before proceeding.
@@ -421,6 +424,13 @@ boundary and is a decision to take deliberately.
 
 ## Documentation
 
-**No version history in documents**: never add version or author history
-to documents, e.g. revision tables, "last updated" dates, or change logs
-of a document's edits. Git is the trusted source of this information.
+### No version history in documents
+
+Never add version or author history to documents, e.g. revision tables, "last
+updated" dates, or change logs of a document's edits. Git is the trusted source
+of this information.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
+`docs/agents/domain.md`.
