@@ -385,8 +385,6 @@ The five default role names, applied as beads labels. See
 ## Collaboration with the User
 
 - **Language**: English throughout.
-- **One question at a time**: when asking the user a question, ask one
-  question at a time so they can focus.
 - **Avoid ambiguity**: if instructions are unclear, contradictory, or
   conflict with rules or earlier instructions, describe the situation and
   ask clarifying questions before proceeding.
@@ -436,4 +434,3 @@ of this information.
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
 `docs/agents/domain.md`.
-
