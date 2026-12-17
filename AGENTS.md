@@ -424,3 +424,20 @@ boundary and is a decision to take deliberately.
 **No version history in documents**: never add version or author history
 to documents, e.g. revision tables, "last updated" dates, or change logs
 of a document's edits. Git is the trusted source of this information.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in beads (`bd`), the only tracker in this repo. See
+`docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default role names, applied as beads labels. See
+`docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
+`docs/agents/domain.md`.
