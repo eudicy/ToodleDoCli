@@ -28,6 +28,7 @@
 .claude/skills/flow-consultant
 .claude/skills/format-markdown
 .claude/skills/record-findings
+.claude/skills/task-tracking-bd
 
 # Oh My OpenAgent (OMO) — per-session agent state, e.g. run-continuation/.
 # Upstream ignores the contents of this directory and whitelists only durable
