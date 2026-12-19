@@ -41,11 +41,14 @@ only the mandatory bindings are restated here.
 | `record-findings` | before filing a finding: a defect, review comment, or follow-up found in a started or finished issue's work |
 | `task-tracking-bd` | before the first `bd` command of a session, and when work is planned, started, discovered, or finished, or a session ends |
 
-Skills are managed with skill-manager and listed in `.skills.json`. Their
-content lives outside this repository and is not pinned by it, so the rules
-they carry can change without review here. Skills are authored by the
-repository owner. Adopting a skill from another author changes the trust
-boundary and is a decision to take deliberately.
+These mechanisms provide skills:
+
+- Skill Manager creates symlinks for skills listed in `.skills.json`.
+- Plugins insert and update skills.
+- The repository owner authors custom skills.
+
+Adopting a skill from another author changes the trust boundary and is a
+decision to take deliberately.
 
 ## Documentation
 
