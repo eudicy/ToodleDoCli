@@ -62,3 +62,43 @@ of this information.
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
 `docs/agents/domain.md`.
+
+## Testing
+
+### Verify a change
+
+Run from the repository root:
+
+```bash
+dotnet tool restore
+rm -rf TestResults
+dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
+dotnet reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:TestResults/coverage-report -reporttypes:TextSummary
+```
+
+A change is verified when `dotnet test` prints `failed: 0` and
+`TestResults/coverage-report/Summary.txt` shows the new code as covered.
+Code that no test loads is missing from the summary, not listed at 0 %.
+
+### Where tests go
+
+- Behaviour a CLI user sees: a Reqnroll scenario in
+  `ToodleDo.Acceptance.Tests/Features/`. Steps run the built CLI as a process
+  and assert on its exit code and output, so the scenario tests the binary,
+  not internals.
+- Logic below the CLI surface: an xUnit v3 test in `ToodleDo.Tests`.
+- Watch a new test fail before you implement, or it may pass for the wrong
+  reason.
+
+### Test infrastructure rules
+
+- Every test project is a Microsoft.Testing.Platform executable:
+  `<OutputType>Exe</OutputType>`, `xunit.v3.mtp-v2` (with
+  `Reqnroll.xunit.v3` for scenarios) and
+  `Microsoft.Testing.Extensions.CodeCoverage`. `global.json` selects MTP, so
+  one VSTest project fails the whole `dotnet test` run.
+- Never pass `--coverage-output`: every test project would write the same
+  file and the last one wins.
+- Never use `/p:CollectCoverage` or `--collect:"XPlat Code Coverage"`: they
+  need coverlet and VSTest, which this repository does not use, and fail
+  silently.
