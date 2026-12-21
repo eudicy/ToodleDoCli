@@ -21,7 +21,8 @@ projects we use as references.
 
 ## Development
 
-You need the .NET 10 SDK. Run all commands from the repository root.
+You need exactly the .NET SDK version named in `global.json`. Run all
+commands from the repository root.
 
 After cloning, and whenever `dotnet-tools.json` changes, install the pinned
 tools:
@@ -76,3 +77,20 @@ test only the files changed on your branch, run `dotnet stryker --since:main`.
 Stryker supports Microsoft.Testing.Platform only as a preview. Before you
 write a test for a surviving mutant, make the same change by hand and check
 that `dotnet test` still passes.
+
+### Upgrade the .NET SDK
+
+`global.json` pins the SDK exactly, and the lock files pin packages that come
+with the SDK. Upgrade both together:
+
+1. Install the new SDK, e.g. with `dotnet-install.sh --version <version>`.
+2. Set `"version"` in `global.json` to the new version.
+3. Refresh the lock files and verify the build:
+
+   ```bash
+   dotnet restore --force-evaluate
+   dotnet test
+   dotnet publish -r linux-x64
+   ```
+
+4. Commit `global.json` and all `packages.lock.json` files together.
