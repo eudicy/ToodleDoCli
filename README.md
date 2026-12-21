@@ -21,23 +21,38 @@ projects we use as references.
 
 ## Development
 
-### Run the tests with a coverage report
+You need the .NET 10 SDK. Run all commands from the repository root.
 
-You need the .NET 10 SDK. Run these commands from the repository root:
+After cloning, and whenever `dotnet-tools.json` changes, install the pinned
+tools:
 
 ```bash
 dotnet tool restore
+```
+
+### Run the tests with a coverage report
+
+```bash
 rm -rf TestResults
 dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
 dotnet reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:TestResults/coverage-report -reporttypes:Html
 ```
 
-1. `dotnet tool restore` installs the tools pinned in `dotnet-tools.json`.
-2. `rm -rf TestResults` removes old results, so that the report does not
-   merge coverage from earlier runs.
-3. `dotnet test` runs all test projects and writes one Cobertura file per
-   project.
-4. `dotnet reportgenerator` merges the Cobertura files into one HTML report.
+Open `TestResults/coverage-report/index.html`. The first command deletes old
+results, which the report would otherwise merge in.
 
-Open `TestResults/coverage-report/index.html` in a browser to view the
-report.
+### Run mutation tests
+
+Mutation tests change the code on purpose and check that a test fails. A
+mutant that survives points to code the tests run but do not check.
+
+```bash
+dotnet stryker
+```
+
+Open the newest `StrykerOutput/<date-time>/reports/mutation-report.html`. To
+test only the files changed on your branch, run `dotnet stryker --since:main`.
+
+Stryker supports Microsoft.Testing.Platform only as a preview. Before you
+write a test for a surviving mutant, make the same change by hand and check
+that `dotnet test` still passes.
