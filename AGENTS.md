@@ -72,11 +72,12 @@ Run all commands from the repository root, after `dotnet tool restore`.
 ```bash
 rm -rf TestResults
 dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
+dotnet publish -r linux-x64
 dotnet reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:TestResults/coverage-report -reporttypes:TextSummary
 ```
 
-Verified means `dotnet test` prints `failed: 0` and
-`TestResults/coverage-report/Summary.txt` lists the new code as covered. Code
+Verified means `dotnet test` prints `failed: 0`, `dotnet publish` succeeds,
+and `TestResults/coverage-report/Summary.txt` lists the new code as covered. Code
 no test loads is absent from the summary, not shown at 0 %.
 
 ### Where tests go
@@ -96,6 +97,10 @@ no test loads is absent from the summary, not shown at 0 %.
   last one wins.
 - Never use `/p:CollectCoverage` or `--collect:"XPlat Code Coverage"`: they
   need coverlet and VSTest and fail silently.
+- Test projects set `<IsPublishable>false</IsPublishable>`; without it
+  `dotnet publish` fails with `NETSDK1151`.
+- Never pass `-p:PublishAot=true`: the CLI project sets it, and on the command
+  line it also applies to the test projects and fails.
 
 ### Mutation testing
 
