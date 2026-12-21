@@ -24,8 +24,11 @@ jobs:
       - name: Test
         run: dotnet test --no-build
 
+      # No --no-restore: only a restore with --runtime downloads the
+      # Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64 pack that Native AOT
+      # needs. The lock files do not list that pack, so locked mode still holds.
       - name: Publish Native AOT binary
-        run: dotnet publish --no-restore --runtime linux-x64
+        run: dotnet publish --runtime linux-x64
 
       # Proves that the GITHUB_ACTIONS block in Directory.Build.props takes
       # effect. ContinuousIntegrationBuild replaces the checkout path with /_/
