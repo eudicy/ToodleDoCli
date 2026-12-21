@@ -123,3 +123,10 @@ For each mutant:
 Kill mutants with tests only: never change production code, add
 `// Stryker disable`, or edit `stryker-config.json` to raise the score. Ignore
 the warning `Timed out waiting for coverage relay ack …; marking as Dubious`.
+
+## Dependencies
+
+- After adding or updating a package, commit every changed
+  `packages.lock.json`; CI restores in locked mode and fails on a stale lock.
+- Never change the SDK version in `global.json`. If `dotnet` reports that no
+  compatible SDK was found, stop and report the required version.
