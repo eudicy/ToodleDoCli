@@ -13,7 +13,7 @@ public sealed class RunCliStepDefinitions
     [When("the user runs the CLI")]
     public async Task WhenTheUserRunsTheCli()
     {
-        var executable = OperatingSystem.IsWindows() ? "ToodleDo.Cli.exe" : "ToodleDo.Cli";
+        var executable = OperatingSystem.IsWindows() ? "toodledocli.exe" : "toodledocli";
         var path = Path.Combine(AppContext.BaseDirectory, executable);
 
         using var process = Process.Start(path);
