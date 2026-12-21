@@ -65,40 +65,56 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
 
 ## Testing
 
+Run all commands from the repository root, after `dotnet tool restore`.
+
 ### Verify a change
 
-Run from the repository root:
-
 ```bash
-dotnet tool restore
 rm -rf TestResults
 dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
 dotnet reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:TestResults/coverage-report -reporttypes:TextSummary
 ```
 
-A change is verified when `dotnet test` prints `failed: 0` and
-`TestResults/coverage-report/Summary.txt` shows the new code as covered.
-Code that no test loads is missing from the summary, not listed at 0 %.
+Verified means `dotnet test` prints `failed: 0` and
+`TestResults/coverage-report/Summary.txt` lists the new code as covered. Code
+no test loads is absent from the summary, not shown at 0 %.
 
 ### Where tests go
 
-- Behaviour a CLI user sees: a Reqnroll scenario in
-  `ToodleDo.Acceptance.Tests/Features/`. Steps run the built CLI as a process
-  and assert on its exit code and output, so the scenario tests the binary,
-  not internals.
-- Logic below the CLI surface: an xUnit v3 test in `ToodleDo.Tests`.
-- Watch a new test fail before you implement, or it may pass for the wrong
-  reason.
+- CLI behaviour: a Reqnroll scenario in `ToodleDo.Acceptance.Tests/Features/`
+  that runs the built CLI as a process and checks exit code and output.
+- Logic below the CLI: an xUnit v3 test in `ToodleDo.Tests`.
+- See every new test fail once, or it may pass for the wrong reason.
 
 ### Test infrastructure rules
 
-- Every test project is a Microsoft.Testing.Platform executable:
-  `<OutputType>Exe</OutputType>`, `xunit.v3.mtp-v2` (with
-  `Reqnroll.xunit.v3` for scenarios) and
-  `Microsoft.Testing.Extensions.CodeCoverage`. `global.json` selects MTP, so
-  one VSTest project fails the whole `dotnet test` run.
-- Never pass `--coverage-output`: every test project would write the same
-  file and the last one wins.
+- Every test project is an MTP executable: `<OutputType>Exe</OutputType>`,
+  `xunit.v3.mtp-v2` (plus `Reqnroll.xunit.v3` for scenarios) and
+  `Microsoft.Testing.Extensions.CodeCoverage`. One VSTest project fails the
+  whole run, because `global.json` selects MTP.
+- Never pass `--coverage-output`: all projects write the same file and the
+  last one wins.
 - Never use `/p:CollectCoverage` or `--collect:"XPlat Code Coverage"`: they
-  need coverlet and VSTest, which this repository does not use, and fail
-  silently.
+  need coverlet and VSTest and fail silently.
+
+### Mutation testing
+
+After `dotnet test` passes, list surviving mutants in changed files:
+
+```bash
+dotnet stryker --since:main --reporter json --output StrykerOutput
+jq -r '.files | to_entries[] | .key as $f | .value.mutants[] | select(.status=="Survived" or .status=="NoCoverage") | "\($f):\(.location.start.line) \(.mutatorName) -> \(.replacement) [\(.status)]"' StrykerOutput/reports/mutation-report.json
+```
+
+For each mutant:
+
+1. If no test can observe the change, it is equivalent: leave it and report
+   it.
+2. Otherwise, apply it by hand. `dotnet test` must still pass; if it fails,
+   Stryker misreported (the MTP runner is a preview): revert and move on.
+3. Add a test that fails with the mutant applied, then revert the mutant.
+4. Rerun Stryker and confirm `Killed`.
+
+Kill mutants with tests only: never change production code, add
+`// Stryker disable`, or edit `stryker-config.json` to raise the score. Ignore
+the warning `Timed out waiting for coverage relay ack …; marking as Dubious`.
