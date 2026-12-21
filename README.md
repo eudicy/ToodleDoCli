@@ -30,6 +30,26 @@ tools:
 dotnet tool restore
 ```
 
+### Build and run
+
+Run the CLI from source:
+
+```bash
+dotnet run --project ToodleDo.Cli
+```
+
+Build the Native AOT binary for Linux:
+
+```bash
+dotnet publish -r linux-x64
+./ToodleDo.Cli/bin/Release/net10.0/linux-x64/publish/toodledocli
+```
+
+The binary runs without a .NET runtime; copy `toodledocli` to wherever you
+need it. `toodledocli.dbg` next to it holds debug symbols and is not needed to
+run. Native AOT needs `clang` and `zlib1g-dev`
+(`sudo apt-get install clang zlib1g-dev` on Debian or Ubuntu).
+
 ### Run the tests with a coverage report
 
 ```bash
