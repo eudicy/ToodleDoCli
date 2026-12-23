@@ -1,4 +1,4 @@
-﻿namespace ToodleDo.Cli;
+namespace ToodleDo.Cli;
 
 public class ToodleDoCli
 {
@@ -7,4 +7,3 @@ public class ToodleDoCli
         Console.WriteLine("Hello, World!");
     }
 }
-

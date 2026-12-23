@@ -1,0 +1,55 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{config,csproj,json,props,slnx,targets,xml,yaml,yml}]
+indent_size = 2
+
+[*.{cs,csx}]
+indent_size = 4
+max_line_length = 100
+
+# CSharpier owns the layout. IDE0055 would report CSharpier's output as
+# formatting violations.
+dotnet_diagnostic.IDE0055.severity = none
+
+# Code style. EnforceCodeStyleInBuild and TreatWarningsAsErrors turn these
+# rules into build errors, except IDE0003 and IDE0049: the build does not run
+# them, only `dotnet format style --verify-no-changes` in CI catches them.
+
+# IDE0161: file-scoped namespaces
+csharp_style_namespace_declarations = file_scoped
+dotnet_diagnostic.IDE0161.severity = warning
+
+# IDE0065: using directives outside the namespace
+csharp_using_directive_placement = outside_namespace
+dotnet_diagnostic.IDE0065.severity = warning
+
+# IDE0011: braces around every block
+csharp_prefer_braces = true
+dotnet_diagnostic.IDE0011.severity = warning
+
+# IDE0003: no this. qualification
+dotnet_style_qualification_for_field = false
+dotnet_style_qualification_for_property = false
+dotnet_style_qualification_for_method = false
+dotnet_style_qualification_for_event = false
+dotnet_diagnostic.IDE0003.severity = warning
+
+# IDE0049: int, not Int32
+dotnet_style_predefined_type_for_locals_parameters_members = true
+dotnet_style_predefined_type_for_member_access = true
+dotnet_diagnostic.IDE0049.severity = warning
+
+# IDE0040: explicit accessibility modifiers
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_diagnostic.IDE0040.severity = warning
+
+# IDE0044: readonly for fields assigned only in the constructor
+dotnet_style_readonly_field = true
+dotnet_diagnostic.IDE0044.severity = warning

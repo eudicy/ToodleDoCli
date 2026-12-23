@@ -1,6 +1,6 @@
-﻿namespace ToodleDo.Tests;
-
 using ToodleDo.Cli;
+
+namespace ToodleDo.Tests;
 
 public class UnitTest1
 {

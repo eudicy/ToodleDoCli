@@ -1,9 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>toodledocli</AssemblyName>
     <PublishAot>true</PublishAot>
   </PropertyGroup>
-
 </Project>
