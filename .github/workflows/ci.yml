@@ -18,6 +18,20 @@ jobs:
       - name: Restore in locked mode
         run: dotnet restore
 
+      - name: Restore .NET tools
+        run: dotnet tool restore
+
+      - name: Check layout with CSharpier
+        run: dotnet csharpier check .
+
+      # Only style and analyzers: dotnet format whitespace conflicts with
+      # CSharpier.
+      - name: Check code style
+        run: dotnet format style --verify-no-changes --no-restore
+
+      - name: Check analyzer fixes
+        run: dotnet format analyzers --verify-no-changes --no-restore
+
       - name: Build
         run: dotnet build --no-restore
 
