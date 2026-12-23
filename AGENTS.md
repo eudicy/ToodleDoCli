@@ -71,6 +71,9 @@ Run all commands from the repository root, after `dotnet tool restore`.
 
 ```bash
 rm -rf TestResults
+dotnet format style
+dotnet format analyzers
+dotnet csharpier format .
 dotnet test --coverage --coverage-output-format cobertura --results-directory TestResults
 dotnet publish -r linux-x64
 dotnet reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:TestResults/coverage-report -reporttypes:TextSummary
@@ -123,6 +126,18 @@ For each mutant:
 Kill mutants with tests only: never change production code, add
 `// Stryker disable`, or edit `stryker-config.json` to raise the score. Ignore
 the warning `Timed out waiting for coverage relay ack …; marking as Dubious`.
+
+## Code style
+
+- The format commands in "Verify a change" run in this order: `dotnet
+  format` changes code, CSharpier then lays it out. CI fails on any change
+  they would make.
+- Never run plain `dotnet format` or `dotnet format whitespace`: they lay out
+  code differently from CSharpier.
+- Fix style violations in the code. Never lower a severity in
+  `.editorconfig`, and never add `#pragma warning disable`,
+  `[SuppressMessage]`, `<NoWarn>` or `// csharpier-ignore` to pass. If a rule
+  seems wrong, stop and report it.
 
 ## Dependencies
 
