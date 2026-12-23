@@ -51,6 +51,24 @@ need it. `toodledocli.dbg` next to it holds debug symbols and is not needed to
 run. Native AOT needs `clang` and `zlib1g-dev`
 (`sudo apt-get install clang zlib1g-dev` on Debian or Ubuntu).
 
+### Format the code
+
+CSharpier formats the layout, and `dotnet format` fixes the code style.
+Run both before you commit; CI fails if either would change a file:
+
+```bash
+dotnet format style
+dotnet format analyzers
+dotnet csharpier format .
+```
+
+The style rules are in `.editorconfig`, and most of them also fail the
+build. Do not run plain `dotnet format` or `dotnet format whitespace`:
+they lay out the code differently from CSharpier.
+
+CSharpier has plugins for VS Code, Visual Studio and Rider that format on
+save; see [Editors](https://csharpier.com/docs/Editors).
+
 ### Run the tests with a coverage report
 
 ```bash
