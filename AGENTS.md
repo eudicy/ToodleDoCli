@@ -2,8 +2,7 @@
 
 ## Beads: Triage labels
 
-The five default role names, applied as beads labels. See
-`docs/agents/triage-labels.md`.
+Triage roles map to beads labels; see `docs/agents/triage-labels.md`.
 
 ## Collaboration with the User
 
@@ -37,9 +36,7 @@ The five default role names, applied as beads labels. See
 
 ## Mandatory skill invocations
 
-Skills whose invocation is mandatory, and the rule that makes it so. The agent
-runtime injects the full skill catalog (names + descriptions) each session;
-only the mandatory bindings are restated here.
+Skills you must invoke, and when. The runtime lists all other skills itself.
 
 | Skill | Invoke when |
 | --- | --- |
@@ -55,8 +52,8 @@ These mechanisms provide skills:
 - Plugins insert and update skills.
 - The repository owner authors custom skills.
 
-Adopting a skill from another author changes the trust boundary and is a
-decision to take deliberately.
+Ask the repository owner before adopting a skill from another author: it runs
+with your permissions.
 
 ## Documentation
 
@@ -151,9 +148,9 @@ the warning `Timed out waiting for coverage relay ack …; marking as Dubious`.
 
 ## Code style
 
-- The format commands in "Verify a change" run in this order: `dotnet
-  format` changes code, CSharpier then lays it out. CI fails on any change
-  they would make.
+- The format commands in "Verify a change" run in this order:
+  `dotnet format` changes code, CSharpier then lays it out. CI fails on any
+  change they would make.
 - Never run plain `dotnet format` or `dotnet format whitespace`: they lay out
   code differently from CSharpier.
 - Fix style violations in the code. Never lower a severity in
