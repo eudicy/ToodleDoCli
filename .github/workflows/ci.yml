@@ -46,8 +46,9 @@ jobs:
 
       # Proves that the GITHUB_ACTIONS block in Directory.Build.props takes
       # effect. ContinuousIntegrationBuild replaces the checkout path with /_/
-      # and fails nothing when it is off. Only the managed PDB records source
-      # paths; the native binary contains none.
+      # and fails nothing when it is off. /_/ appears only in the Source Link
+      # map that the managed PDB embeds, and Source Link needs a GitHub
+      # remote: in a clone with a local remote, this check fails.
       - name: Check that ContinuousIntegrationBuild mapped source paths
         run: |
           pdb=ToodleDo.Cli/bin/Release/net10.0/linux-x64/toodledocli.pdb
