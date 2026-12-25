@@ -44,6 +44,14 @@ jobs:
       - name: Publish Native AOT binary
         run: dotnet publish --runtime linux-x64
 
+      # The test step runs the scenarios against the JIT build. This step runs
+      # them against the published binary, which lacks code the AOT compiler
+      # removed.
+      - name: Run the acceptance tests against the Native AOT binary
+        run: dotnet test --project ToodleDo.Acceptance.Tests --no-build
+        env:
+          TOODLEDOCLI_PATH: ${{ github.workspace }}/ToodleDo.Cli/bin/Release/net10.0/linux-x64/publish/toodledocli
+
       # Proves the GITHUB_ACTIONS block in Directory.Build.props took effect.
       # Without it, ContinuousIntegrationBuild is off and no step fails.
       # /_/ shows only in the PDB's Source Link map, which needs a GitHub remote.

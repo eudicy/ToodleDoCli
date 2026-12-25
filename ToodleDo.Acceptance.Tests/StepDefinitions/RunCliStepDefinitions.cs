@@ -13,7 +13,10 @@ public sealed class RunCliStepDefinitions
     public async Task WhenTheUserRunsTheCli()
     {
         var executable = OperatingSystem.IsWindows() ? "toodledocli.exe" : "toodledocli";
-        var path = Path.Combine(AppContext.BaseDirectory, executable);
+        // CI sets TOODLEDOCLI_PATH to run the scenarios against the Native AOT
+        // binary, which can fail where the build output next to the tests works.
+        var path = Environment.GetEnvironmentVariable("TOODLEDOCLI_PATH")
+            ?? Path.Combine(AppContext.BaseDirectory, executable);
 
         using var process = Process.Start(path);
         using var cancellation = new CancellationTokenSource(Timeout);
