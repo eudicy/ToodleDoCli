@@ -41,7 +41,8 @@ Run the CLI from source:
 dotnet run --project ToodleDo.Cli
 ```
 
-Build the Native AOT binary for Linux:
+Build the Native AOT binary for Linux. Native AOT needs `clang` and
+`zlib1g-dev` (`sudo apt-get install clang zlib1g-dev` on Debian or Ubuntu):
 
 ```bash
 dotnet publish -r linux-x64
@@ -50,8 +51,7 @@ dotnet publish -r linux-x64
 
 The binary runs without a .NET runtime; copy `toodledocli` to wherever you
 need it. `toodledocli.dbg` next to it holds debug symbols and is not needed to
-run. Native AOT needs `clang` and `zlib1g-dev`
-(`sudo apt-get install clang zlib1g-dev` on Debian or Ubuntu).
+run.
 
 ### Format the code
 

@@ -22,7 +22,7 @@ ToodleDoCli/
 ├── .editorconfig                # Code style rules and CSharpier line width
 ├── .markdownlint.json           # Markdown lint rules
 ├── .skills.json                 # Agent skills that skill-manager links into the repo
-├── .github/workflows/ci.yml     # CI: format checks, build, tests, AOT publish
+├── .github/workflows/ci.yml     # CI: format checks, build, tests, AOT publish, PDB check
 ├── .beads/                      # Issue tracker; only issues.jsonl, config.yaml
 │                                #   and metadata.json are tracked
 ├── docs/
@@ -35,8 +35,7 @@ ToodleDoCli/
 ├── ToodleDo.Cli/                # The CLI; builds the toodledocli binary
 ├── ToodleDo.Tests/              # xUnit v3 unit tests
 └── ToodleDo.Acceptance.Tests/   # Reqnroll scenarios that run the built CLI
-    ├── Features/                # .feature files
-    └── StepDefinitions/         # Step bindings for the scenarios
+    └── Features/                # .feature files
 ```
 
 Every project has a `packages.lock.json`: NuGet lock files, restored in
