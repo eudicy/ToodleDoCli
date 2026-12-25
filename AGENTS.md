@@ -25,9 +25,6 @@ Triage roles map to beads labels; see `docs/agents/triage-labels.md`.
   result.
 - **Hidden files**: the LS tool does not show hidden files; use
   `ls -la <path>` via Bash to check for hidden files or directories.
-- **Drafts before docs**: show a draft of every change to `README.md`,
-  `AGENTS.md` or a file under `docs/`, and wait for approval before writing
-  it.
 - **Numbered items carry a topic**: put a short topic in brackets right after
   each number, e.g. `1 [lock file hashes] …`, so the user can answer by
   number.
