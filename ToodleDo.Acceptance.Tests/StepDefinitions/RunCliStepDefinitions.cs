@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using Xunit;
 
 namespace ToodleDo.Acceptance.Tests.StepDefinitions;
 
@@ -18,7 +17,15 @@ public sealed class RunCliStepDefinitions
 
         using var process = Process.Start(path);
         using var cancellation = new CancellationTokenSource(Timeout);
-        await process.WaitForExitAsync(cancellation.Token);
+        try
+        {
+            await process.WaitForExitAsync(cancellation.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            process.Kill(entireProcessTree: true);
+            throw;
+        }
 
         _exitCode = process.ExitCode;
     }
