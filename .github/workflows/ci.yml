@@ -44,11 +44,9 @@ jobs:
       - name: Publish Native AOT binary
         run: dotnet publish --runtime linux-x64
 
-      # Proves that the GITHUB_ACTIONS block in Directory.Build.props takes
-      # effect. ContinuousIntegrationBuild replaces the checkout path with /_/
-      # and fails nothing when it is off. /_/ appears only in the Source Link
-      # map that the managed PDB embeds, and Source Link needs a GitHub
-      # remote: in a clone with a local remote, this check fails.
+      # Proves the GITHUB_ACTIONS block in Directory.Build.props took effect.
+      # Without it, ContinuousIntegrationBuild is off and no step fails.
+      # /_/ shows only in the PDB's Source Link map, which needs a GitHub remote.
       - name: Check that ContinuousIntegrationBuild mapped source paths
         run: |
           pdb=ToodleDo.Cli/bin/Release/net10.0/linux-x64/toodledocli.pdb
