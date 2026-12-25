@@ -1,0 +1,10 @@
+{
+  "stryker-config":
+  {
+    "test-runner": "mtp",
+    "reporters": [
+      "progress",
+      "html"
+    ]
+  }
+}

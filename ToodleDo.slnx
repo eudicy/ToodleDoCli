@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ToodleDo.Acceptance.Tests/ToodleDo.Acceptance.Tests.csproj" />
+  <Project Path="ToodleDo.Cli/ToodleDo.Cli.csproj" />
+  <Project Path="ToodleDo.Tests/ToodleDo.Tests.csproj" />
+</Solution>

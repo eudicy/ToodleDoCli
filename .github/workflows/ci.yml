@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+
+      - name: Restore in locked mode
+        run: dotnet restore
+
+      - name: Restore .NET tools
+        run: dotnet tool restore
+
+      - name: Check layout with CSharpier
+        run: dotnet csharpier check .
+
+      # Only style and analyzers: dotnet format whitespace conflicts with
+      # CSharpier.
+      - name: Check code style
+        run: dotnet format style --verify-no-changes --no-restore
+
+      - name: Check analyzer fixes
+        run: dotnet format analyzers --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      - name: Test
+        run: dotnet test --no-build
+
+      # No --no-restore: only a restore with --runtime downloads the
+      # Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64 pack that Native AOT
+      # needs. The lock files do not list that pack, so locked mode still holds.
+      - name: Publish Native AOT binary
+        run: dotnet publish --runtime linux-x64
+
+      # The test step runs the scenarios against the JIT build. This step runs
+      # them against the published binary, which lacks code the AOT compiler
+      # removed.
+      - name: Run the acceptance tests against the Native AOT binary
+        run: dotnet test --project ToodleDo.Acceptance.Tests --no-build
+        env:
+          TOODLEDOCLI_PATH: ${{ github.workspace }}/ToodleDo.Cli/bin/Release/net10.0/linux-x64/publish/toodledocli
+
+      # Proves the GITHUB_ACTIONS block in Directory.Build.props took effect.
+      # Without it, ContinuousIntegrationBuild is off and no step fails.
+      # /_/ shows only in the PDB's Source Link map, which needs a GitHub remote.
+      - name: Check that ContinuousIntegrationBuild mapped source paths
+        run: |
+          pdb=ToodleDo.Cli/bin/Release/net10.0/linux-x64/toodledocli.pdb
+          if ! grep --quiet --text --fixed-strings '/_/' "$pdb"; then
+            echo "::error::$pdb has no /_/ source paths"
+            exit 1
+          fi
+          if grep --quiet --text --fixed-strings "$GITHUB_WORKSPACE" "$pdb"; then
+            echo "::error::$pdb contains the runner path $GITHUB_WORKSPACE"
+            exit 1
+          fi
