@@ -1,5 +1,5 @@
 # Beads: track only the issue export, the config and the project metadata;
-# see CLAUDE.md.
+# see the task-tracking-bd skill.
 .beads/*
 !.beads/issues.jsonl
 !.beads/config.yaml
@@ -25,7 +25,6 @@
 .agents
 .claude/skills/commit
 .claude/skills/fix-problem
-.claude/skills/flow-consultant
 .claude/skills/format-markdown
 .claude/skills/record-findings
 .claude/skills/task-tracking-bd
