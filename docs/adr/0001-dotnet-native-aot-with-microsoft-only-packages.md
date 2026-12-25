@@ -7,7 +7,11 @@ self-contained binary runs from cron on servers without a .NET runtime.
 A binary weakens the promise that users can read the code that touches their
 **Account**. Three rules narrow that gap:
 
-- Builds are deterministic, so a release can be rebuilt and compared.
+- Builds are deterministic, so a release can be rebuilt and compared. A
+  rebuild matches only with `ContinuousIntegrationBuild=true` in the same
+  container image, because the binary records the host's compiler versions.
+  The release workflow proves this by rebuilding each release and comparing
+  the SHA-256.
 - Runtime packages are limited to those Microsoft publishes as part of .NET,
   such as `Microsoft.Extensions.*` and `System.CommandLine`, and must be
   Native AOT compatible. A third-party runtime package needs its own ADR
