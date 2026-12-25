@@ -3,6 +3,9 @@
     <IsPackable>false</IsPackable>
     <IsPublishable>false</IsPublishable>
     <OutputType>Exe</OutputType>
+    <!-- Native AOT has no reflection-based JSON. Without this switch a JSON
+         test passes here and the binary fails. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
 
   <ItemGroup>
