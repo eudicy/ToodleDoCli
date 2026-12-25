@@ -26,6 +26,14 @@ The five default role names, applied as beads labels. See
   result.
 - **Hidden files**: the LS tool does not show hidden files; use
   `ls -la <path>` via Bash to check for hidden files or directories.
+- **Drafts before docs**: show a draft of every change to `README.md`,
+  `AGENTS.md` or a file under `docs/`, and wait for approval before writing
+  it.
+- **Numbered items carry a topic**: put a short topic in brackets right after
+  each number, e.g. `1 [lock file hashes] …`, so the user can answer by
+  number.
+- **Beads export in its own commit**: commit `.beads/issues.jsonl` separately,
+  after the code commits of the same work.
 
 ## Mandatory skill invocations
 
@@ -63,6 +71,13 @@ of this information.
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See
 `docs/agents/domain.md`.
 
+### Repository map
+
+`git ls-files` lists every tracked file. `docs/map.md` explains the paths
+that list does not: read it when a path's purpose is unclear. When you add,
+move or delete a path the map lists or should list, update it in the same
+commit.
+
 ## Testing
 
 Run all commands from the repository root, after `dotnet tool restore`.
@@ -83,12 +98,19 @@ Verified means `dotnet test` prints `failed: 0`, `dotnet publish` succeeds,
 and `TestResults/coverage-report/Summary.txt` lists the new code as covered. Code
 no test loads is absent from the summary, not shown at 0 %.
 
+A local pass does not prove CI passes. CI uses Microsoft's SDK build, and
+the local SDK may be Ubuntu's, which resolves the AOT packages differently.
+`GITHUB_ACTIONS=true` reproduces the locked restore and
+`ContinuousIntegrationBuild`, but not the SDK. Before closing an issue, check
+that CI is green for its last commit.
+
 ### Where tests go
 
 - CLI behaviour: a Reqnroll scenario in `ToodleDo.Acceptance.Tests/Features/`
   that runs the built CLI as a process and checks exit code and output.
 - Logic below the CLI: an xUnit v3 test in `ToodleDo.Tests`.
-- See every new test fail once, or it may pass for the wrong reason.
+- See every new test, CI step or gate fail once, or it may pass for the
+  wrong reason.
 
 ### Test infrastructure rules
 
@@ -138,6 +160,13 @@ the warning `Timed out waiting for coverage relay ack …; marking as Dubious`.
   `.editorconfig`, and never add `#pragma warning disable`,
   `[SuppressMessage]`, `<NoWarn>` or `// csharpier-ignore` to pass. If a rule
   seems wrong, stop and report it.
+
+## CI and scripts
+
+- Use long options in scripts and workflow files, e.g. `--runtime`, not
+  `-r`.
+- Pin every GitHub Action to a full commit SHA, with its tag as a comment:
+  `uses: actions/checkout@<sha> # v7.0.1`. A tag can be moved to other code.
 
 ## Dependencies
 
